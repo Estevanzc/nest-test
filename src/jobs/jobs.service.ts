@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Job } from './job';
+import { CreateJobDto } from './dto/create-job.dto';
 
 @Injectable()
 export class JobsService {
@@ -41,7 +42,7 @@ export class JobsService {
         return job
     }
 
-    create({ title, company, description }: Omit<Job, "id">): Job {
+    create({ title, company, description }: CreateJobDto): Job {
         const job = {
             id: this.lastIdx + 1,
             title, company, description
